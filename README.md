@@ -1,214 +1,115 @@
-# SomnaLoop MVP V2
+# Somnara v4
 
-面向黑客松的“生理状态驱动助眠声音设计”原型。后端模拟心率、呼吸、血压、身体活动、眼动和 EEG-inspired 频段，并从 **28 种本地声音素材**中动态选择多个声层；浏览器通过 Web Audio API 完成音量、滤波、三维距离、HRTF 定位、移动轨迹、混响、离散触发与交叉淡入淡出。
+Somnara 是一个 React + Vite 前端与 Express + SQLite 后端组成的单仓库项目。首页包含现有油画风视觉、动画和本地 OGG 声音库；`/sleepbox` 提供设备遥测、睡眠会话与远程指令控制台。
 
-> 这是健康体验与技术演示，不是医疗设备，不进行诊断，也不提供真实睡眠分期。
+> Windows installation note: version 4.0.2 uses Node.js built-in `node:sqlite` and no longer requires `better-sqlite3`, `node-gyp`, Visual Studio, or C++ build tools. See `WINDOWS_INSTALL.md` after any failed installation.
 
-## V2 新增内容
+## 环境要求
 
-- 28 种离线声音素材：自然环境、连续噪声、机械环境、物体 ASMR、身体节律。
-- 后台声音元数据数据库：`server/data/sound-library.json`。
-- 声音素材 REST 接口：`GET /api/sounds`。
-- 状态驱动的动态检索评分，不再固定只播放雨声、棕噪声和单一敲击。
-- 多层声音交叉淡入淡出；同一状态每约 20 秒可产生新的可控组合。
-- 每层独立控制音量、播放速度、低通/高通、左右方向、距离、移动方式和混响。
-- HRTF 三维声像和 inverse-distance 距离衰减。
-- 漂移、环绕、远近呼吸、固定和随机触发五类空间行为。
-- 修复旧版离散敲击定时器容易被每秒更新取消的问题。
-- 修复静音状态被下一帧声音方案覆盖的问题。
-- 前端新增当前声层详情和完整声音数据库浏览界面。
+- Node.js 24 LTS
+- npm 10 或更高版本
+- Windows、macOS 或 Linux
 
-## Windows 运行
+建议在 VS Code 中直接打开项目根目录，也就是包含 `package.json` 的文件夹。
 
-建议使用 Node.js 22 LTS，在 VS Code 中打开整个项目文件夹：
+## 本地开发
 
-```powershell
-node -v
-npm -v
+首次运行：
+
+```bash
 npm install
+copy .env.example .env
 npm run dev
 ```
 
-打开：
+macOS/Linux 创建环境文件时使用：
 
-- 前端：`http://localhost:5173`
-- 后端：`http://localhost:8787`
-- 声音数据库：`http://localhost:8787/api/sounds`
-- WebSocket：`ws://localhost:8787/ws`
-
-浏览器禁止网页自动播放声音，因此进入页面后需要点击右上角 **“启动声音”**。建议戴耳机测试空间远近和移动效果，并从较低系统音量开始。
-
-## Demo 操作顺序
-
-1. 使用“自动演示”，速度调整到 `2×` 或 `4×`。
-2. 点击“启动声音”，观察状态变化与后台自动换声。
-3. 点击“紧张”“放松”“入睡”“稳定睡眠”“REM-like”“干扰”测试不同声音方案。
-4. 查看“声音编排方案”：当前素材、声层角色、距离、移动轨迹、混响、滤波和触发频率。
-5. 查看“声音素材数据库”：绿色边框表示当前正在使用的素材。
-6. 切换“手动控制”，拖动心率、呼吸、活动、眼动和 EEG-inspired 参数。
-
-## 声音数据库
-
-数据库位于：
-
-```text
-server/data/sound-library.json
+```bash
+cp .env.example .env
 ```
 
-每个素材包含：
+启动后访问：
 
-```json
-{
-  "id": "light-rain",
-  "name": "轻柔细雨",
-  "category": "nature",
-  "type": "loop",
-  "url": "/sounds/light-rain.ogg",
-  "frequencyProfile": "mid-high",
-  "tags": ["rain", "continuous", "masking", "soft"],
-  "stimulation": 0.12,
-  "masking": 0.75,
-  "recommendedStates": ["HIGH_AROUSAL", "RELAXING"],
-  "license": "Original procedural demo asset",
-  "source": "SomnaLoop procedural synthesis"
-}
+- 前端首页：`http://localhost:5173`
+- 睡眠盒子：`http://localhost:5173/sleepbox`
+- 后端健康检查：`http://localhost:3001/api/health`
+
+开发模式下，Vite 会把 `/api` 请求代理到 `http://127.0.0.1:3001`。正常情况下不需要设置 `VITE_API_BASE_URL`。
+
+## 常用命令
+
+```bash
+npm run dev          # 同时启动前端和后端
+npm run dev:client   # 只启动前端
+npm run server:dev   # 只启动后端
+npm run check        # 检查前后端 TypeScript
+npm run lint         # ESLint 检查
+npm run build        # 构建前端
+npm run seed         # 重新写入声音素材元数据
+npm start            # 构建并以生产模式启动
 ```
 
-素材文件位于：
+生产模式运行后访问 `http://localhost:3001`。
 
-```text
-client/public/sounds/
+## 数据与文件
+
+- `server/seed-data/sound-library.json`：28 条本地声音素材元数据
+- `public/sounds/`：OGG 声音文件
+- `public/images/`：页面图片
+- `data/somnara.db`：首次启动后自动生成的 SQLite 数据库
+
+数据库文件、日志、构建产物和本地环境变量均已加入 `.gitignore`，不会被提交到 GitHub。
+
+## 设备接口示例
+
+注册设备：
+
+```bash
+curl -X POST http://localhost:3001/api/device/register \
+  -H "Content-Type: application/json" \
+  -d '{"deviceId":"t5ai-sleep-box-001","model":"T5AI-CORE","version":"1.0.0"}'
 ```
 
-当前 28 种素材包括：
+发送遥测：
 
-- 自然：轻雨、强雨、窗边雨、海浪、溪流、瀑布水雾、森林风、柔风、夜间虫鸣、清晨鸟鸣、壁炉、远雷、洞穴滴水、水下环境。
-- 噪声：棕噪声、粉红噪声。
-- 机械：卧室风扇、空调、列车车厢、飞机客舱。
-- 物体 ASMR：时钟、键盘、翻书、铅笔书写、木质敲击、玻璃敲击、织物轻刷。
-- 身体节律：心跳。
-
-## 后台选声逻辑
-
-`server/src/soundLibrary.js` 为每种状态定义声音目标，例如：
-
-- 紧张：优先连续、遮蔽性强、可预测的雨声或低频声床。
-- 放松：自然声床搭配少量柔和物体触发音，并增加空间移动。
-- 疑似入睡：减少高频和触发密度，将声源逐渐拉远。
-- 稳定睡眠：停止离散触发，仅保留低变化持续背景。
-- 受到干扰：短时增强熟悉背景声的遮蔽能力。
-
-每个候选素材按照以下因素评分：
-
-```text
-推荐状态匹配
-+ 偏好标签匹配
-+ 低刺激程度
-+ 当前状态需要的遮蔽能力
-- 应避免标签
-+ 小幅受控探索分
+```bash
+curl -X POST http://localhost:3001/api/device/telemetry \
+  -H "Content-Type: application/json" \
+  -d '{"deviceId":"t5ai-sleep-box-001","ts":1710000000000,"respirationRate":14.2,"tidalDepth":0.68,"ieRatio":0.5,"brvScore":82,"sleepStage":2,"apneaEvent":0,"coughCount":0,"arousalCount":0,"ahiIndex":2.1,"csPattern":0}'
 ```
 
-然后选择 2–3 个循环声床和 0–2 个离散触发层，并生成所有音频参数。
+设备读取待执行指令：
 
-## 空间音频结构
-
-每一层声音经过：
-
-```text
-AudioBufferSource
-→ High-pass
-→ Low-pass
-→ Layer Gain
-→ HRTF Panner + Distance Attenuation
-→ Dry / Reverb 分流
-→ Global EQ
-→ Compressor
-→ Master Gain
+```bash
+curl "http://localhost:3001/api/device/command?deviceId=t5ai-sleep-box-001"
 ```
-
-空间参数包括：
-
-- `distance`：声源与听者的模拟距离。
-- `pan`：初始左右方向。
-- `movement`：static / drift / orbit / breathe / random。
-- `motionDepth`：移动幅度。
-- `motionSpeed`：移动速度。
-- `reverbMix`：单层混响比例。
-- `roomSize`：全局空间大小与脉冲响应长度。
-
-## 项目结构
-
-```text
-somna-loop-mvp/
-├─ client/
-│  ├─ public/sounds/              # 28 个 OGG 素材
-│  └─ src/
-│     ├─ App.jsx                  # 页面、WebSocket、数据库展示
-│     ├─ audioEngine.js           # 多素材三维音频引擎
-│     └─ styles.css
-├─ server/
-│  ├─ data/sound-library.json     # 声音元数据数据库
-│  └─ src/
-│     ├─ index.js                 # Express、REST、WebSocket
-│     ├─ simulator.js
-│     ├─ presets.js
-│     ├─ composer.js              # 状态估计与编排入口
-│     └─ soundLibrary.js          # 素材评分、选择与空间参数生成
-├─ tools/generate_sound_library.py
-└─ package.json
-```
-
-## 替换为真实录音
-
-当前包内音频全部是项目本地生成的演示素材，因此可以离线运行，不会因为第三方链接失效而没有声音。若替换为实录素材：
-
-1. 将核验过许可的 `.ogg`、`.mp3` 或 `.wav` 放入 `client/public/sounds/`。
-2. 在 `server/data/sound-library.json` 新增或修改记录。
-3. 保留 `source`、`sourceUrl`、`license`、`attributionRequired` 字段。
-4. 对需要署名的素材，在产品中增加 Credits 页面。
-5. 不要仅凭搜索结果标题判断许可，下载和发布前逐条核对作品页面。
-
-## 重新生成演示素材
-
-此步骤不是运行项目所必需。需要 Python、NumPy、SciPy、SoundFile 和 FFmpeg：
-
-```powershell
-python tools/generate_sound_library.py
-```
-
-## 生产构建
-
-```powershell
-npm run build
-$env:NODE_ENV="production"
-npm start
-```
-
-然后打开 `http://localhost:8787`。
 
 ## 常见问题
 
-### 页面有数据显示但没有声音
+### `npm run dev` 后前端提示无法连接后端
 
-- 点击“启动声音”；
-- 确认 `client/public/sounds/` 中存在 OGG 文件；
-- 打开浏览器开发者工具，查看 Network 中声音文件是否返回 200；
-- 推荐最新版 Chrome 或 Edge；
-- 使用耳机，且先把音量调低。
-
-### 页面显示 disconnected
-
-确认后端终端显示：
-
-```text
-SomnaLoop backend running on http://localhost:8787
-```
-
-### PowerShell 无法执行 npm.ps1
-
-可以改用命令提示符，或执行：
+确认终端中同时出现 Vite 和 Somnara server 的启动信息，并检查 3001 端口是否被占用：
 
 ```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+netstat -ano | findstr :3001
+```
+
+### 修改依赖后出现异常
+
+删除依赖后重新安装：
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+Remove-Item -Force package-lock.json
+npm install
+```
+
+只有在锁文件确认损坏时才删除 `package-lock.json`。普通更新优先使用 `npm install`。
+
+### 声音库为空
+
+数据库为空时后端会自动读取 `server/seed-data/sound-library.json`。也可以手动执行：
+
+```bash
+npm run seed
 ```

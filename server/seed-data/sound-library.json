@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "generatedAt": "2026-07-25T00:00:00.000Z",
+  "assetCount": 28,
+  "assets": [
+    {
+      "id": "air-conditioner",
+      "name": "空调低鸣",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/air-conditioner.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "稳定",
+        "低频",
+        "室内"
+      ],
+      "stimulation": 2,
+      "masking": 4,
+      "recommendedStates": [
+        "入睡",
+        "浅睡"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "airplane-cabin",
+      "name": "机舱白噪",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/airplane-cabin.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "机舱",
+        "持续",
+        "包裹感"
+      ],
+      "stimulation": 3,
+      "masking": 5,
+      "recommendedStates": [
+        "入睡",
+        "专注"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "bedroom-fan",
+      "name": "卧室风扇",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/bedroom-fan.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "风扇",
+        "均匀",
+        "低刺激"
+      ],
+      "stimulation": 2,
+      "masking": 4,
+      "recommendedStates": [
+        "入睡",
+        "浅睡"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "brown-noise",
+      "name": "棕色噪声",
+      "category": "noise",
+      "type": "loop",
+      "url": "/sounds/brown-noise.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "低频",
+        "遮蔽",
+        "厚重"
+      ],
+      "stimulation": 1,
+      "masking": 5,
+      "recommendedStates": [
+        "深度放松",
+        "入睡"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "cave-drops",
+      "name": "洞穴水滴",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/cave-drops.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "水滴",
+        "洞穴",
+        "稀疏"
+      ],
+      "stimulation": 3,
+      "masking": 2,
+      "recommendedStates": [
+        "冥想",
+        "放松"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "clock-tick",
+      "name": "时钟滴答",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/clock-tick.ogg",
+      "durationSec": 0.12,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "滴答",
+        "节律",
+        "清晰"
+      ],
+      "stimulation": 5,
+      "masking": 1,
+      "recommendedStates": [
+        "节律提示"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Short local OGG trigger asset"
+    },
+    {
+      "id": "dawn-birds",
+      "name": "黎明鸟鸣",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/dawn-birds.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "鸟鸣",
+        "清晨",
+        "自然"
+      ],
+      "stimulation": 5,
+      "masking": 2,
+      "recommendedStates": [
+        "自然唤醒",
+        "放松"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "distant-thunder",
+      "name": "远方雷声",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/distant-thunder.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "雷声",
+        "低频",
+        "远景"
+      ],
+      "stimulation": 4,
+      "masking": 4,
+      "recommendedStates": [
+        "放松",
+        "声音遮蔽"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "fabric-brush",
+      "name": "织物轻拂",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/fabric-brush.ogg",
+      "durationSec": 1.8,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "织物",
+        "轻触",
+        "ASMR"
+      ],
+      "stimulation": 3,
+      "masking": 1,
+      "recommendedStates": [
+        "放松",
+        "触觉联想"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Short local OGG trigger asset"
+    },
+    {
+      "id": "fireplace",
+      "name": "壁炉燃烧",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/fireplace.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "火焰",
+        "噼啪",
+        "温暖"
+      ],
+      "stimulation": 4,
+      "masking": 3,
+      "recommendedStates": [
+        "入睡",
+        "阅读"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "forest-breeze",
+      "name": "森林微风",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/forest-breeze.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "森林",
+        "微风",
+        "树叶"
+      ],
+      "stimulation": 2,
+      "masking": 3,
+      "recommendedStates": [
+        "入睡",
+        "冥想"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "glass-tap",
+      "name": "玻璃轻敲",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/glass-tap.ogg",
+      "durationSec": 1.1,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "玻璃",
+        "轻敲",
+        "清脆"
+      ],
+      "stimulation": 6,
+      "masking": 1,
+      "recommendedStates": [
+        "声音实验"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Short local OGG trigger asset"
+    },
+    {
+      "id": "heartbeat",
+      "name": "平稳心跳",
+      "category": "body",
+      "type": "loop",
+      "url": "/sounds/heartbeat.ogg",
+      "durationSec": 1.1,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "心跳",
+        "节律",
+        "身体"
+      ],
+      "stimulation": 3,
+      "masking": 2,
+      "recommendedStates": [
+        "呼吸引导",
+        "放松"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "heavy-rain",
+      "name": "强降雨",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/heavy-rain.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "大雨",
+        "连续",
+        "遮蔽"
+      ],
+      "stimulation": 4,
+      "masking": 5,
+      "recommendedStates": [
+        "入睡",
+        "声音遮蔽"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "keyboard-soft",
+      "name": "轻柔键盘",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/keyboard-soft.ogg",
+      "durationSec": 0.18,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "键盘",
+        "轻触",
+        "节奏"
+      ],
+      "stimulation": 5,
+      "masking": 1,
+      "recommendedStates": [
+        "ASMR",
+        "专注"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Short local OGG trigger asset"
+    },
+    {
+      "id": "light-rain",
+      "name": "细雨",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/light-rain.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "细雨",
+        "柔和",
+        "均匀"
+      ],
+      "stimulation": 2,
+      "masking": 4,
+      "recommendedStates": [
+        "入睡",
+        "浅睡"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "night-crickets",
+      "name": "夜间虫鸣",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/night-crickets.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "虫鸣",
+        "夜晚",
+        "自然"
+      ],
+      "stimulation": 3,
+      "masking": 2,
+      "recommendedStates": [
+        "入睡",
+        "冥想"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "ocean-waves",
+      "name": "海浪",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/ocean-waves.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "海浪",
+        "周期",
+        "宽频"
+      ],
+      "stimulation": 3,
+      "masking": 4,
+      "recommendedStates": [
+        "入睡",
+        "呼吸引导"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "page-turn",
+      "name": "翻书页",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/page-turn.ogg",
+      "durationSec": 1.25,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "纸张",
+        "翻页",
+        "轻声"
+      ],
+      "stimulation": 3,
+      "masking": 1,
+      "recommendedStates": [
+        "ASMR",
+        "阅读"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Short local OGG trigger asset"
+    },
+    {
+      "id": "pencil-writing",
+      "name": "铅笔书写",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/pencil-writing.ogg",
+      "durationSec": 1.4,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "书写",
+        "摩擦",
+        "细节"
+      ],
+      "stimulation": 4,
+      "masking": 1,
+      "recommendedStates": [
+        "ASMR",
+        "专注"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Short local OGG trigger asset"
+    },
+    {
+      "id": "pink-noise",
+      "name": "粉红噪声",
+      "category": "noise",
+      "type": "loop",
+      "url": "/sounds/pink-noise.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "粉红噪声",
+        "均衡",
+        "遮蔽"
+      ],
+      "stimulation": 1,
+      "masking": 5,
+      "recommendedStates": [
+        "入睡",
+        "深睡"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "rain-window",
+      "name": "雨落窗面",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/rain-window.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "窗雨",
+        "室内感",
+        "连续"
+      ],
+      "stimulation": 2,
+      "masking": 5,
+      "recommendedStates": [
+        "入睡",
+        "安全感"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "river-stream",
+      "name": "溪流",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/river-stream.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "溪流",
+        "流动",
+        "自然"
+      ],
+      "stimulation": 3,
+      "masking": 3,
+      "recommendedStates": [
+        "放松",
+        "冥想"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "soft-wind",
+      "name": "柔风",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/soft-wind.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "微风",
+        "柔和",
+        "空气感"
+      ],
+      "stimulation": 1,
+      "masking": 2,
+      "recommendedStates": [
+        "入睡",
+        "呼吸引导"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "train-cabin",
+      "name": "夜行列车",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/train-cabin.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "列车",
+        "轨道",
+        "持续"
+      ],
+      "stimulation": 3,
+      "masking": 4,
+      "recommendedStates": [
+        "入睡",
+        "旅行氛围"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "underwater",
+      "name": "水下环境",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/underwater.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "水下",
+        "低频",
+        "包裹感"
+      ],
+      "stimulation": 2,
+      "masking": 4,
+      "recommendedStates": [
+        "深度放松",
+        "冥想"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "waterfall-mist",
+      "name": "瀑布水雾",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/waterfall-mist.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "broadband",
+      "tags": [
+        "瀑布",
+        "水雾",
+        "宽频"
+      ],
+      "stimulation": 4,
+      "masking": 5,
+      "recommendedStates": [
+        "声音遮蔽",
+        "放松"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Loop-ready local OGG demo asset"
+    },
+    {
+      "id": "wood-tap",
+      "name": "木质轻敲",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/wood-tap.ogg",
+      "durationSec": 0.34,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "transient",
+      "tags": [
+        "木质",
+        "轻敲",
+        "温和"
+      ],
+      "stimulation": 4,
+      "masking": 1,
+      "recommendedStates": [
+        "ASMR",
+        "声音实验"
+      ],
+      "license": "Bundled project asset; verify rights before commercial redistribution",
+      "source": "Somnara v4 bundled audio",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Short local OGG trigger asset"
+    }
+  ]
+}
