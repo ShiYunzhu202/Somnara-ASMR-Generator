@@ -1,0 +1,809 @@
+{
+  "version": 2,
+  "generatedAt": "2026-07-23",
+  "assetCount": 28,
+  "assets": [
+    {
+      "id": "light-rain",
+      "name": "轻柔细雨",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/light-rain.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "rain",
+        "continuous",
+        "masking",
+        "soft"
+      ],
+      "stimulation": 0.12,
+      "masking": 0.75,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "RELAXING",
+        "SLEEP_ONSET",
+        "DISTURBED"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "heavy-rain",
+      "name": "厚重雨幕",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/heavy-rain.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "full",
+      "tags": [
+        "rain",
+        "dense",
+        "masking"
+      ],
+      "stimulation": 0.2,
+      "masking": 0.95,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "DISTURBED"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "rain-window",
+      "name": "雨落窗面",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/rain-window.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "rain",
+        "window",
+        "asmr",
+        "droplets"
+      ],
+      "stimulation": 0.22,
+      "masking": 0.72,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "ocean-waves",
+      "name": "缓慢海浪",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/ocean-waves.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "water",
+        "ocean",
+        "slow",
+        "continuous"
+      ],
+      "stimulation": 0.1,
+      "masking": 0.7,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "river-stream",
+      "name": "林间溪流",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/river-stream.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid",
+      "tags": [
+        "water",
+        "stream",
+        "bubbles",
+        "continuous"
+      ],
+      "stimulation": 0.16,
+      "masking": 0.65,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "waterfall-mist",
+      "name": "远处瀑布",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/waterfall-mist.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "full",
+      "tags": [
+        "water",
+        "masking",
+        "dense",
+        "continuous"
+      ],
+      "stimulation": 0.18,
+      "masking": 0.9,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "DISTURBED"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "forest-breeze",
+      "name": "森林微风",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/forest-breeze.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid",
+      "tags": [
+        "forest",
+        "leaves",
+        "birds",
+        "organic"
+      ],
+      "stimulation": 0.18,
+      "masking": 0.48,
+      "recommendedStates": [
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "soft-wind",
+      "name": "柔和风声",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/soft-wind.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "wind",
+        "slow",
+        "continuous",
+        "airy"
+      ],
+      "stimulation": 0.08,
+      "masking": 0.55,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET",
+        "STABLE_SLEEP"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "night-crickets",
+      "name": "夜间虫鸣",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/night-crickets.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "high",
+      "tags": [
+        "night",
+        "crickets",
+        "rhythmic",
+        "high"
+      ],
+      "stimulation": 0.34,
+      "masking": 0.25,
+      "recommendedStates": [
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "dawn-birds",
+      "name": "清晨鸟鸣",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/dawn-birds.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "birds",
+        "morning",
+        "organic",
+        "bright"
+      ],
+      "stimulation": 0.42,
+      "masking": 0.15,
+      "recommendedStates": [
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "fireplace",
+      "name": "壁炉燃烧",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/fireplace.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "fire",
+        "warm",
+        "crackle",
+        "asmr"
+      ],
+      "stimulation": 0.2,
+      "masking": 0.52,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "distant-thunder",
+      "name": "远方雷声",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/distant-thunder.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low",
+      "tags": [
+        "thunder",
+        "low",
+        "dramatic",
+        "masking"
+      ],
+      "stimulation": 0.4,
+      "masking": 0.68,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "DISTURBED"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "cave-drops",
+      "name": "洞穴滴水",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/cave-drops.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid",
+      "tags": [
+        "cave",
+        "drops",
+        "reverb",
+        "sparse"
+      ],
+      "stimulation": 0.22,
+      "masking": 0.28,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "underwater",
+      "name": "水下低鸣",
+      "category": "nature",
+      "type": "loop",
+      "url": "/sounds/underwater.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "underwater",
+        "low",
+        "deep",
+        "continuous"
+      ],
+      "stimulation": 0.1,
+      "masking": 0.58,
+      "recommendedStates": [
+        "SLEEP_ONSET",
+        "STABLE_SLEEP",
+        "REM_LIKE"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "brown-noise",
+      "name": "棕噪声",
+      "category": "noise",
+      "type": "loop",
+      "url": "/sounds/brown-noise.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low",
+      "tags": [
+        "noise",
+        "low",
+        "continuous",
+        "masking"
+      ],
+      "stimulation": 0.02,
+      "masking": 0.92,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "SLEEP_ONSET",
+        "STABLE_SLEEP",
+        "REM_LIKE",
+        "DISTURBED"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "pink-noise",
+      "name": "粉红噪声",
+      "category": "noise",
+      "type": "loop",
+      "url": "/sounds/pink-noise.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "full",
+      "tags": [
+        "noise",
+        "balanced",
+        "continuous",
+        "masking"
+      ],
+      "stimulation": 0.05,
+      "masking": 0.88,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "RELAXING",
+        "SLEEP_ONSET",
+        "STABLE_SLEEP",
+        "DISTURBED"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "bedroom-fan",
+      "name": "卧室风扇",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/bedroom-fan.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "fan",
+        "hum",
+        "steady",
+        "continuous"
+      ],
+      "stimulation": 0.04,
+      "masking": 0.78,
+      "recommendedStates": [
+        "SLEEP_ONSET",
+        "STABLE_SLEEP",
+        "REM_LIKE"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "air-conditioner",
+      "name": "空调气流",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/air-conditioner.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "airflow",
+        "hum",
+        "steady",
+        "continuous"
+      ],
+      "stimulation": 0.04,
+      "masking": 0.76,
+      "recommendedStates": [
+        "SLEEP_ONSET",
+        "STABLE_SLEEP",
+        "REM_LIKE"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "train-cabin",
+      "name": "列车车厢",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/train-cabin.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "train",
+        "cabin",
+        "rhythmic",
+        "low"
+      ],
+      "stimulation": 0.16,
+      "masking": 0.58,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "airplane-cabin",
+      "name": "飞机舱内",
+      "category": "machine",
+      "type": "loop",
+      "url": "/sounds/airplane-cabin.ogg",
+      "durationSec": 12.0,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "airplane",
+        "cabin",
+        "hum",
+        "masking"
+      ],
+      "stimulation": 0.06,
+      "masking": 0.8,
+      "recommendedStates": [
+        "SLEEP_ONSET",
+        "STABLE_SLEEP",
+        "REM_LIKE"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "clock-tick",
+      "name": "轻柔钟表",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/clock-tick.ogg",
+      "durationSec": 0.12,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "clock",
+        "tick",
+        "rhythmic",
+        "asmr"
+      ],
+      "stimulation": 0.35,
+      "masking": 0.08,
+      "recommendedStates": [
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "keyboard-soft",
+      "name": "柔和键盘",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/keyboard-soft.ogg",
+      "durationSec": 0.18,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "keyboard",
+        "typing",
+        "click",
+        "asmr"
+      ],
+      "stimulation": 0.48,
+      "masking": 0.05,
+      "recommendedStates": [
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "page-turn",
+      "name": "翻书声",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/page-turn.ogg",
+      "durationSec": 1.25,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "paper",
+        "page",
+        "soft",
+        "asmr"
+      ],
+      "stimulation": 0.24,
+      "masking": 0.08,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "pencil-writing",
+      "name": "铅笔书写",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/pencil-writing.ogg",
+      "durationSec": 1.4,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "writing",
+        "pencil",
+        "texture",
+        "asmr"
+      ],
+      "stimulation": 0.26,
+      "masking": 0.06,
+      "recommendedStates": [
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "wood-tap",
+      "name": "木质轻敲",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/wood-tap.ogg",
+      "durationSec": 0.34,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low-mid",
+      "tags": [
+        "wood",
+        "tap",
+        "warm",
+        "asmr"
+      ],
+      "stimulation": 0.23,
+      "masking": 0.1,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "glass-tap",
+      "name": "玻璃轻敲",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/glass-tap.ogg",
+      "durationSec": 1.1,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "high",
+      "tags": [
+        "glass",
+        "tap",
+        "bright",
+        "asmr"
+      ],
+      "stimulation": 0.52,
+      "masking": 0.04,
+      "recommendedStates": [
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "fabric-brush",
+      "name": "织物轻刷",
+      "category": "object",
+      "type": "oneShot",
+      "url": "/sounds/fabric-brush.ogg",
+      "durationSec": 1.8,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "mid-high",
+      "tags": [
+        "fabric",
+        "brush",
+        "soft",
+        "asmr"
+      ],
+      "stimulation": 0.18,
+      "masking": 0.08,
+      "recommendedStates": [
+        "RELAXING",
+        "SLEEP_ONSET"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    },
+    {
+      "id": "heartbeat",
+      "name": "低沉心跳",
+      "category": "body",
+      "type": "oneShot",
+      "url": "/sounds/heartbeat.ogg",
+      "durationSec": 1.1,
+      "sampleRate": 48000,
+      "channels": 2,
+      "frequencyProfile": "low",
+      "tags": [
+        "heartbeat",
+        "low",
+        "rhythmic",
+        "body"
+      ],
+      "stimulation": 0.2,
+      "masking": 0.05,
+      "recommendedStates": [
+        "HIGH_AROUSAL",
+        "RELAXING"
+      ],
+      "license": "Original procedural demo asset",
+      "source": "SomnaLoop procedural synthesis",
+      "sourceUrl": null,
+      "attributionRequired": false,
+      "productionNote": "Hackathon demo asset; replace with verified field recording for production if desired."
+    }
+  ],
+  "externalDiscoverySources": [
+    {
+      "name": "Openverse",
+      "url": "https://openverse.org/",
+      "note": "Search and verify each work license before redistribution."
+    },
+    {
+      "name": "Freesound",
+      "url": "https://freesound.org/",
+      "note": "Prefer CC0 or keep required attribution metadata."
+    }
+  ]
+}
