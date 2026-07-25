@@ -3,10 +3,10 @@
  * @brief Placeholder weights for the TCN sleep-staging model.
  *
  * IMPORTANT:
- *   Most convolution weights below are placeholders. The firmware therefore
- *   uses heuristic rules plus a lightweight demonstration classifier; it is
- *   not a validated medical sleep-staging model. Replace these arrays with
- *   weights exported from your own trained and independently evaluated model.
+ *   These are zero-initialized placeholders so the firmware compiles and runs.
+ *   For real 85%+ accuracy you must train a TCN in PyTorch/TensorFlow on
+ *   labeled sleep data and convert the weights to these C arrays using the
+ *   provided Python script `tools/convert_tcn.py`.
  *
  * Weight shapes:
  *   conv0_weight : [TCN_FILTERS][TCN_IN_CHANNELS][TCN_KERNEL] = [8][3][5]

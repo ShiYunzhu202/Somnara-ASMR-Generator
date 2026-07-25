@@ -17,6 +17,7 @@ interface OilPaintingCardProps {
   showVignette?: boolean;
   vignetteIntensity?: "soft" | "normal";
   parallaxSpeed?: number;
+  hoverScale?: number;
   priority?: boolean;
 }
 
@@ -39,6 +40,8 @@ export function OilPaintingCard({
   showVignette = true,
   vignetteIntensity = "normal",
   parallaxSpeed = 0.12,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  hoverScale = 1.06,
   priority = false,
 }: OilPaintingCardProps) {
   const containerRef = useRef<HTMLDivElement>(null);

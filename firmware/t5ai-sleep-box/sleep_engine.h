@@ -62,8 +62,6 @@ private:
 
     // Counters
     uint16_t apnea_count_;
-    bool apnea_active_;
-    bool apnea_event_pending_;
     uint16_t arousal_count_;
     uint16_t cough_count_;
     uint32_t session_start_ms_;

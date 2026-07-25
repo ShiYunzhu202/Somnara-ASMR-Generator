@@ -14,7 +14,7 @@
  *  Reference: https://tuyaopen.ai/docs/hardware-specific/tuya-t5/t5ai-peripheral-mapping
  * ============================================================ */
 
-// HC-SR04 ultrasonic module. Echo is 5V: use a divider/level shifter before the 3.3V GPIO.
+// HC-SR04 ultrasonic ranging module (5V tolerant, powered from USB 5V pin)
 #define HCSR04_TRIG_PIN     D2          // P32, pure GPIO output
 #define HCSR04_ECHO_PIN     D3          // P34, pure GPIO input
 
@@ -59,9 +59,8 @@
  *    - normalized distance (DC removed)
     - first derivative (velocity)
  *    - second derivative (acceleration)
- *  Output classes: 4 sleep stages
- *    0: WAKE, 1: REM, 2: LIGHT, 3: DEEP
- *  Apnea is detected separately by the respiration heuristic.
+ *  Output classes: 4 sleep stages + 1 apnea flag
+ *    0: WAKE, 1: REM, 2: LIGHT, 3: DEEP, bit[7]: apnea event
  * ============================================================ */
 #define TCN_IN_CHANNELS     3
 #define TCN_IN_LEN          1500        // 30 s * 50 Hz

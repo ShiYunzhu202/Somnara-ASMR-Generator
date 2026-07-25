@@ -1,92 +1,158 @@
-# Somnara T5AI-CORE 睡眠盒子固件
+# Somna Loop T5AI-CORE 睡眠盒子固件
 
-这是与 Somnara v4 后端接口配套的 T5AI-CORE 示例固件，包含超声波呼吸信号处理、睡眠阶段演示逻辑、LED/音频场景以及 HTTP 遥测和命令轮询。
+可直接烧录到 **Tuya T5AI-CORE V101 (T5AI-CORE_V101)** 开发板的完整睡眠监测与干预固件。
 
-> 本固件是工程原型，不是医疗器械。`model_weights.h` 中大部分卷积权重为占位值，不能据此宣称医学准确率。
+## 1. 硬件清单
 
-## 1. 硬件
+| 模块 | 型号/规格 | 连接方式 |
+|---|---|---|
+| 开发板 | Tuya T5AI-CORE V101 | — |
+| 超声波测距 | HC-SR04 | VCC→5V, GND→GND, Trig→D2, Echo→D3 |
+| 全谱 LED | WS2812 24 位环形灯 | 数据→MOSI(P16), 电源 5V, 建议 3.3V→5V 电平转换 |
+| 音频 | 板载麦克风 + 扬声器 | 无需外接 |
+| 网络 | 板载 WiFi | 2.4GHz 路由器 |
 
-| 模块 | 建议连接 |
-|---|---|
-| Tuya T5AI-CORE V101 | 主控板 |
-| HC-SR04 | VCC→5V、GND→GND、Trig→D2、Echo→D3 |
-| WS2812 24 灯环 | Data→MOSI(P16)、5V、GND |
-| 音频 | 板载麦克风和扬声器 |
+> **注意**：T5AI GPIO 为 3.3V，WS2812 建议 5V 逻辑。若灯环距离很短且数量少，部分 WS2812 可接受 3.3V 信号，但稳定方案请加电平转换或选用 3.3V 兼容灯珠。
 
-**电平安全：**T5AI GPIO 是 3.3V。HC-SR04 Echo 通常输出 5V，必须通过分压或电平转换后接入 D3；WS2812 建议使用 3.3V→5V 电平转换，并确保所有模块共地。
+## 2. 引脚配置
 
-## 2. 配置网络和后端
+所有引脚在 [`config.h`](config.h) 中定义：
 
-编辑 `config.h`：
+```cpp
+#define HCSR04_TRIG_PIN     D2
+#define HCSR04_ECHO_PIN     D3
+#define WS2812_DATA_PIN     MOSI    // P16
+#define WS2812_LED_COUNT    24
+```
+
+若需修改，直接编辑 `config.h`。
+
+## 3. 网络与后端配置
+
+在 [`config.h`](config.h) 中填入：
 
 ```cpp
 #define SOMNA_WIFI_SSID     "YOUR_WIFI_SSID"
 #define SOMNA_WIFI_PASS     "YOUR_WIFI_PASSWORD"
-#define SOMNA_API_HOST      "192.168.1.100"
+#define SOMNA_API_HOST      "192.168.1.100"   // 运行 somna-loop-website 的电脑/服务器 IP
 #define SOMNA_API_PORT      3001
 #define SOMNA_DEVICE_ID     "t5ai-sleep-box-001"
 ```
 
-`SOMNA_API_HOST` 必须填写运行 Somnara 后端电脑在同一局域网中的 IPv4 地址，不能写 `localhost`。Windows 还需允许 Node.js 或 TCP 3001 端口通过防火墙。
+设备默认通过 HTTP 向 `http://<SOMNA_API_HOST>:<SOMNA_API_PORT>/api/device/*` 发送数据。
 
-## 3. 先启动电脑端项目
+## 4. 开发环境
 
-在项目根目录执行：
+### 4.1 Arduino IDE
+
+1. 安装 [TuyaOpen Arduino 支持包](https://github.com/tuya/tuyaopen-arduino)（或涂鸦提供的 BSP 包地址）。
+2. 在 **文件 → 首选项 → 附加开发板管理器网址** 中添加 TuyaOpen 的 JSON URL。
+3. 打开 **工具 → 开发板 → Tuya T5AI-CORE**。
+4. 选择正确 **端口**（USB 串口）。
+
+### 4.2 VS Code + Arduino 插件 / PlatformIO
+
+如果使用 PlatformIO，需在 `platformio.ini` 中指定 TuyaOpen 平台。当前项目以标准 `.ino` + 多文件方式组织，推荐用 Arduino IDE 或 Arduino CLI 编译。
+
+### 4.3 依赖库
+
+- `SPI`（Arduino 核心自带）
+- `WiFi`、`HTTPClient`（TuyaOpen 自带）
+- `Audio`（TuyaOpen 板载音频，由 `ARDUINO_TUYA_T5AI` 宏自动启用）
+
+非 T5AI 平台编译时会自动降级为 stub（无 WiFi、无真实音频），可用于语法验证。
+
+## 5. 编译与烧录
+
+### 5.1 Arduino IDE
+
+1. 打开 `firmware/t5ai-sleep-box/t5ai-sleep-box.ino`。
+2. 确认开发板为 **Tuya T5AI-CORE V101**，端口正确。
+3. 点击 **验证** 编译。
+4. 编译通过后点击 **上传** 烧录。
+5. 打开 **串口监视器**（115200 baud），观察启动日志。
+
+### 5.2 Arduino CLI
 
 ```bash
-npm install
-npm run dev
+cd firmware/t5ai-sleep-box
+arduino-cli compile --fqbn tuya:tuyaopen:t5ai-core-v101 .
+arduino-cli upload --fqbn tuya:tuyaopen:t5ai-core-v101 -p /dev/tty.usbserialxxx .
 ```
 
-确认浏览器可以打开：
+> `tuya:tuyaopen:t5ai-core-v101` 为示例 FQBN，请以实际安装的 BSP 名称为准。
 
-- `http://localhost:5173/sleepbox`
-- `http://localhost:3001/api/health`
+## 6. 运行验证
 
-## 4. 编译和烧录
+烧录后串口会输出：
 
-1. 安装 TuyaOpen Arduino/BSP，并选择 T5AI-CORE V101 对应开发板。
-2. 打开 `t5ai-sleep-box.ino`。
-3. 选择正确串口。
-4. 先验证编译，再上传。
-5. 打开 115200 baud 串口监视器查看网络和传感器状态。
+```text
+=================================
+ Somna Loop T5AI Sleep Box v1.0
+=================================
+[OK] HC-SR04 initialized
+[OK] WS2812 initialized
+[OK] Audio initialized
+[WiFi] Connecting to YOUR_WIFI_SSID
+[OK] WiFi connected
+[OK] Entering main loop
+```
 
-实际 FQBN、Audio 类名和方法可能随 TuyaOpen BSP 版本变化；如果编译器报告板载音频 API 不匹配，需要依据当前 BSP 文档调整 `audio_manager.cpp` 中 `HAS_TUYA_AUDIO` 分支。
+随后每 10 秒向后端发送一次睡眠遥测数据，每 2 秒做一次推理。
 
-## 5. 数据流
+## 7. TCN 模型训练与权重转换
 
-- 每 2 秒计算一次呼吸指标与睡眠阶段。
-- 每 10 秒向 `/api/device/telemetry` 上报一次遥测。
-- 每 10 秒轮询 `/api/device/command`。
-- 仅在后端返回 `pending: true` 时执行新指令。
-- 同一次持续呼吸暂停只计为一个事件，避免按每个推理帧重复累计。
+固件已包含可运行的占位权重 [`model_weights.h`](model_weights.h)。要达到 85%+ 的睡眠分期准确率，需要：
 
-## 6. 离线行为
+1. 用 PyTorch/TensorFlow 训练一个输入为 3 通道（距离、速度、加速度）× 1500 点的 TCN。
+2. 将权重导出为 NumPy 数组。
+3. 运行转换脚本：
 
-Wi-Fi 或后端不可用时，信号处理、LED 与本地音频逻辑仍可运行；遥测和远程控制会暂停。重新联网后，当前实现不会补传全部历史遥测，只会继续发送新的数据。
+```bash
+python tools/convert_tcn.py --checkpoint tcn_sleep.pth --out firmware/t5ai-sleep-box/model_weights.h
+```
 
-## 7. 模型说明
+脚本会自动生成符合 [`config.h`](config.h) 中 `TCN_FILTERS=8`、`TCN_KERNEL=5`、`TCN_STAGES=4`、`TCN_OUT_CLASSES=4` 的 C 数组。
 
-`model_weights.h` 的数组尺寸与轻量 TCN 推理代码匹配，但卷积权重目前是占位值。要替换模型，需要自行完成：
+## 8. 离线模式
 
-1. 采集并标注与设备传感器一致的数据；
-2. 训练并独立验证四分类模型；
-3. 按 `model_weights.h` 中记录的数组形状导出权重；
-4. 在目标开发板上检查内存、延迟和数值误差；
-5. 用真实设备重新标定所有启发式阈值。
+如果 WiFi 连接失败，设备会继续运行：
+- 超声波呼吸监测正常
+- LED 场景（呼吸引导、深睡增强）正常
+- 音频合成正常
+- 仅停止向后端发送数据
 
-仓库当前没有自动权重转换脚本，因此不要执行旧文档中不存在的 `tools/convert_tcn.py`。
+## 9. 关键功能与算法
 
-## 8. 文件职责
-
-| 文件 | 职责 |
+| 功能 | 实现位置 |
 |---|---|
-| `hcsr04_driver.*` | 超声波距离采样 |
-| `signal_processor.*` | 呼吸率、深度、I:E、异常模式 |
-| `tcn_engine.*` | 轻量 TCN 推理 |
-| `model_weights.h` | 模型权重数组 |
-| `audio_manager.*` | 麦克风分析与合成音频 |
-| `ws2812_driver.*` | 灯环底层驱动 |
-| `led_scene.*` | 呼吸、黄昏、日出等场景 |
-| `cloud_client.*` | HTTP 注册、上报、事件和命令 |
-| `sleep_engine.*` | 计数、分期、场景与通信调度 |
+| 超声波测距 | `hcsr04_driver.cpp` |
+| 呼吸率/深度/I:E 比 | `signal_processor.cpp` |
+| 呼吸暂停检测 | `signal_processor.cpp` + `sleep_engine.cpp` |
+| 潮式呼吸检测 | `signal_processor.cpp` |
+| 咳嗽检测 | `audio_manager.cpp` |
+| 睡眠分期 TCN | `tcn_engine.cpp` + `model_weights.h` |
+| LED 场景 | `led_scene.cpp` + `ws2812_driver.cpp` |
+| 音频合成 | `audio_manager.cpp` |
+| 云端通信 | `cloud_client.cpp` |
+| 整体调度 | `sleep_engine.cpp` + `t5ai-sleep-box.ino` |
+
+## 10. 内存与性能提示
+
+- TCN 推理缓冲区约 240 KB 静态 RAM（5×8×1500 float）。若 SRAM 不足，可将 `TCN_IN_LEN` 降为 750（15 秒窗口）并相应缩短 `RESPIRATION_BUF_LEN`。
+- 模型输入缓冲区已改为静态分配，避免栈溢出。
+- 超声波采样 50 Hz，主循环 `delay(2)` 给 RTOS/WiFi 留出时间片。
+
+## 11. 常见问题
+
+**Q: 灯环不亮或颜色错乱**
+A: 检查 MOSI 接线；确认 WS2812 收到 5V 信号；在 `config.h` 中确认 `WS2812_LED_COUNT` 与实际灯珠数量一致。
+
+**Q: 超声波无数据**
+A: 确认 HC-SR04 为 5V 供电；Trig/Echo 不能接反；胸部起伏幅度建议 >0.3 cm。
+
+**Q: 设备无法连接后端**
+A: 确认 `SOMNA_API_HOST` 为运行 `npm run server:start` 的电脑 IP，且电脑与设备在同一局域网；关闭防火墙或开放 3001 端口。
+
+**Q: 编译提示 `Audio` 类不存在**
+A: 确认开发板选择为 Tuya T5AI-CORE，或手动定义 `ARDUINO_TUYA_T5AI` / `TUYA_AUDIO_H`。

@@ -123,6 +123,7 @@ export function Ecosystem() {
                   alt={card.imageAlt}
                   aspect="wide"
                   parallaxSpeed={0.1}
+                  hoverScale={1.05}
                   className="h-full w-full rounded-none border-none"
                   showHalftone={false}
                 />

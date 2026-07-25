@@ -34,6 +34,9 @@ public:
      */
     uint8_t processAudioFrame();
 
+    uint8_t getCoughCount() const { return cough_count_; }
+    void resetCoughCount() { cough_count_ = 0; }
+
     // ------ speaker output ------
     void playSleepTone(float volume_0_1);       // continuous pink-ish noise
     void playPinkPulse(float volume_0_1);       // short pulse for deep-sleep boost
@@ -46,6 +49,7 @@ public:
 private:
     bool recording_;
     bool playing_;
+    uint8_t cough_count_;
     int16_t audio_buf_[AUDIO_BUF_SAMPLES];
     uint32_t sample_phase_;
 

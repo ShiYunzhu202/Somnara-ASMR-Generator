@@ -6,7 +6,6 @@
 #include "cloud_client.h"
 #include <string.h>
 #include <stdio.h>
-#include <stdlib.h>
 
 #if defined(ARDUINO_TUYA_T5AI) || defined(WIFI_H)
   #include <WiFi.h>
@@ -88,12 +87,6 @@ bool CloudClient::fetchCommand(DeviceCommand *cmd) {
         return false;
     }
 
-    // No pending command: keep the current local sleep scene unchanged.
-    if (strstr(response, "\"pending\":true") == nullptr) {
-        cmd->valid = false;
-        return false;
-    }
-
     // Minimal JSON parsing by keyword search (no JSON lib to save RAM)
     cmd->valid = true;
     if (strstr(response, "\"ledScene\":\"breathe\"")) cmd->led_scene = SCENE_BREATHE_GUIDE;
@@ -156,10 +149,9 @@ bool CloudClient::httpPost(const char *path, const char *json_body, char *respon
     if (!isConnected()) return false;
 
     HTTPClient http;
-    char url[256];
+    char url[128];
     snprintf(url, sizeof(url), "http://%s:%d%s", SOMNA_API_HOST, SOMNA_API_PORT, path);
     http.begin(url);
-    http.setTimeout(5000);
     http.addHeader("Content-Type", "application/json");
     int code = http.POST((uint8_t *)json_body, strlen(json_body));
     bool ok = (code == 200 || code == 201);
@@ -183,10 +175,9 @@ bool CloudClient::httpGet(const char *path, char *response, size_t response_len)
     if (!isConnected()) return false;
 
     HTTPClient http;
-    char url[256];
+    char url[128];
     snprintf(url, sizeof(url), "http://%s:%d%s", SOMNA_API_HOST, SOMNA_API_PORT, path);
     http.begin(url);
-    http.setTimeout(5000);
     int code = http.GET();
     bool ok = (code == 200);
     if (ok && response && response_len > 0) {

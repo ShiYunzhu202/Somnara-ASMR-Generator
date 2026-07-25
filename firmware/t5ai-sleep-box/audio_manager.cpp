@@ -19,7 +19,7 @@
 #endif
 
 AudioManager::AudioManager()
-    : recording_(false), playing_(false), sample_phase_(0) {
+    : recording_(false), playing_(false), cough_count_(0), sample_phase_(0) {
     memset(audio_buf_, 0, sizeof(audio_buf_));
 }
 
@@ -188,6 +188,7 @@ uint8_t AudioManager::detectCoughFrame(const int16_t *buf, uint16_t len) {
         static uint32_t last_cough_ms = 0;
         uint32_t now = millis();
         if (now - last_cough_ms > 300) {
+            cough_count_++;
             last_cough_ms = now;
             return 1;
         }

@@ -11,8 +11,7 @@ SleepEngine::SleepEngine(SignalProcessor *sig, TCNEngine *tcn,
                          LedSceneManager *leds, AudioManager *audio, CloudClient *cloud)
     : sig_(sig), tcn_(tcn), leds_(leds), audio_(audio), cloud_(cloud),
       current_stage_(2), last_inference_ms_(0), last_telemetry_ms_(0),
-      inference_count_(0), apnea_count_(0), apnea_active_(false),
-      apnea_event_pending_(false), arousal_count_(0), cough_count_(0),
+      inference_count_(0), apnea_count_(0), arousal_count_(0), cough_count_(0),
       session_start_ms_(0), total_sleep_samples_(0), wake_window_active_(false),
       wake_target_ms_(0), wake_window_before_ms_(30UL * 60UL * 1000UL),
       alarm_triggered_(false), dusk_active_(false), dusk_start_ms_(0),
@@ -83,13 +82,8 @@ void SleepEngine::runInference(uint32_t now_ms) {
     RespirationMetrics metrics;
     sig_->computeMetrics(&metrics);
 
-    // Count one event when an apnea episode begins, not once per inference frame.
-    const bool apnea_now = metrics.apnea_now != 0;
-    if (apnea_now && !apnea_active_) {
-        apnea_count_++;
-        apnea_event_pending_ = true;
-    }
-    apnea_active_ = apnea_now;
+    // Update apnea / arousal counters
+    if (metrics.apnea_now) apnea_count_++;
     if (metrics.movement_now) arousal_count_++;
 
     // Sleep staging: blend TCN output with heuristic rules
@@ -139,7 +133,7 @@ void SleepEngine::runInference(uint32_t now_ms) {
     tel_.ie_ratio = metrics.ie_ratio;
     tel_.brv_score = metrics.brv_score;
     tel_.sleep_stage = current_stage_;
-    tel_.apnea_event = apnea_event_pending_ ? 1 : 0;
+    tel_.apnea_event = metrics.apnea_now;
     tel_.cs_pattern = metrics.cs_pattern;
 }
 
@@ -212,13 +206,11 @@ void SleepEngine::updateScenes(uint32_t now_ms) {
 
 void SleepEngine::sendTelemetry(uint32_t now_ms) {
     if (cloud_->isConnected()) {
-        const bool sent = cloud_->sendTelemetry(tel_);
-        if (sent && tel_.apnea_event) {
+        cloud_->sendTelemetry(tel_);
+        if (tel_.apnea_event) {
             cloud_->sendEvent("apnea", "{\"severity\":\"medium\"}");
-            apnea_event_pending_ = false;
-            tel_.apnea_event = 0;
         }
-        if (sent && tel_.cs_pattern) {
+        if (tel_.cs_pattern) {
             cloud_->sendEvent("cheyne_stokes", "{\"alert\":true}");
         }
     }
