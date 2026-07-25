@@ -60,6 +60,16 @@ export function Navbar({ onCtaClick }: NavbarProps) {
             </a>
           ))}
           <a
+            href="/dashboard"
+            className={`text-sm font-medium transition-colors ${
+              isDark
+                ? "text-cream/75 hover:text-cream"
+                : "text-ink/70 hover:text-ink"
+            }`}
+          >
+            睡眠管理
+          </a>
+          <a
             href="/sleepbox"
             className={`text-sm font-medium transition-colors ${
               isDark
@@ -107,6 +117,13 @@ export function Navbar({ onCtaClick }: NavbarProps) {
                 {link.label}
               </a>
             ))}
+            <a
+              href="/dashboard"
+              onClick={() => setMobileOpen(false)}
+              className="text-base font-medium text-ink/80 hover:text-ink"
+            >
+              睡眠管理
+            </a>
             <a
               href="/sleepbox"
               onClick={() => setMobileOpen(false)}

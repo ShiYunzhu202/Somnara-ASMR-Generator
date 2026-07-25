@@ -1,26 +1,34 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 import tsconfigPaths from "vite-tsconfig-paths";
 
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tsconfigPaths()],
   build: {
-    sourcemap: "hidden",
+    sourcemap: 'hidden',
     commonjsOptions: {
       transformMixedEsModules: true,
     },
   },
   optimizeDeps: {
-    include: ["@audio/decode-vorbis"],
+    include: ['@audio/decode-vorbis'],
   },
   server: {
-    host: "0.0.0.0",
-    port: 5173,
     proxy: {
-      "/api": {
-        target: "http://127.0.0.1:3001",
+      '/api': {
+        target: 'http://localhost:3001',
         changeOrigin: true,
       },
     },
   },
-});
+  plugins: [
+    react({
+      babel: {
+        plugins: [
+          'react-dev-locator',
+        ],
+      },
+    }),
+    tsconfigPaths()
+  ],
+})

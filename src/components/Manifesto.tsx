@@ -84,6 +84,7 @@ export function Manifesto() {
             alt="Vermeer, A Maid Asleep"
             aspect="portrait"
             parallaxSpeed={0.08}
+            hoverScale={1.04}
             vignetteIntensity="soft"
             className="mx-auto max-w-md lg:max-w-none"
           />

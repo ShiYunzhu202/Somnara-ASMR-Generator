@@ -14,20 +14,19 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
-const isProduction =
-  process.env.NODE_ENV === "production" || process.argv.includes("--production");
+const NODE_ENV = process.env.NODE_ENV || "development";
 
-app.disable("x-powered-by");
 app.use(cors());
-app.use(express.json({ limit: "256kb" }));
+app.use(express.json());
 
-app.use((req: express.Request, res: express.Response, next: express.NextFunction) => {
+// Request logging
+app.use((req, _res, next) => {
   const start = Date.now();
   const timestamp = new Date().toISOString();
-  res.on("finish", () => {
-    console.log(
-      `[${timestamp}] ${req.method} ${req.path} ${res.statusCode} ${Date.now() - start}ms`
-    );
+  console.log(`[${timestamp}] ${req.method} ${req.path}`);
+  _res.on("finish", () => {
+    const duration = Date.now() - start;
+    console.log(`[${timestamp}] ${req.method} ${req.path} ${_res.statusCode} ${duration}ms`);
   });
   next();
 });
@@ -37,78 +36,58 @@ app.use("/api/subscribe", subscribeRouter);
 app.use("/api/device", deviceRouter);
 
 app.get("/api/health", (_req, res) => {
-  const soundCount = (
-    db.prepare("SELECT COUNT(*) AS count FROM sounds").get() as { count: number }
-  ).count;
-  res.json({
-    success: true,
-    data: {
-      status: "ok",
-      mode: isProduction ? "production" : "development",
-      sounds: soundCount,
-    },
-  });
+  res.json({ success: true, data: { status: "ok", env: NODE_ENV } });
 });
 
-app.use("/api", (_req: express.Request, res: express.Response) => {
-  res.status(404).json({ success: false, error: "API route not found" });
-});
-
-if (isProduction) {
+if (NODE_ENV === "production") {
   const distPath = path.join(__dirname, "..", "dist");
   app.use(express.static(distPath));
-  app.use((_req: express.Request, res: express.Response) => {
+
+  app.use((_req, res) => {
     res.sendFile(path.join(distPath, "index.html"));
   });
 }
 
-app.use(
-  (
-    err: unknown,
-    _req: express.Request,
-    res: express.Response,
-    _next: express.NextFunction
-  ) => {
-    console.error("Express error:", err);
-    const message =
-      !isProduction && err instanceof Error ? err.message : "服务器内部错误";
-    res.status(500).json({ success: false, error: message });
-  }
-);
+// Global error handler
+// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars
+app.use((err: any, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  console.error("Express error:", err);
+  const message = NODE_ENV === "production" ? "服务器内部错误" : err.message || "未知错误";
+  res.status(err.status || 500).json({ success: false, error: message });
+});
 
+// Auto-seed if the sounds table is empty
 const soundCount = (
-  db.prepare("SELECT COUNT(*) AS count FROM sounds").get() as { count: number }
+  db.prepare("SELECT COUNT(*) as count FROM sounds").get() as { count: number }
 ).count;
 if (soundCount === 0) {
-  console.log("Database is empty; loading bundled sound metadata...");
+  console.log("Database empty, seeding sounds...");
   seedDatabase();
 }
 
 const server = app.listen(PORT, "0.0.0.0", () => {
-  console.log(
-    `Somnara server running at http://localhost:${PORT} (${isProduction ? "production" : "development"})`
-  );
+  console.log(`Server running at http://0.0.0.0:${PORT} in ${NODE_ENV} mode`);
 });
 
-server.on("error", (error: NodeJS.ErrnoException) => {
-  if (error.code === "EADDRINUSE") {
-    console.error(`Port ${PORT} is already in use. Close the existing process or change PORT in .env.`);
-  } else {
-    console.error("Server failed to start:", error);
-  }
-  process.exit(1);
-});
-
+// Graceful shutdown
 function shutdown(signal: string): void {
-  console.log(`\nReceived ${signal}; shutting down...`);
+  console.log(`\nReceived ${signal}, shutting down gracefully...`);
   server.close(() => {
     db.close();
+    console.log("Server and database connection closed.");
     process.exit(0);
   });
 }
 
 process.on("SIGTERM", () => shutdown("SIGTERM"));
 process.on("SIGINT", () => shutdown("SIGINT"));
+
+// Global error handlers
+process.on("uncaughtException", (err) => {
+  console.error("Uncaught Exception:", err);
+  process.exit(1);
+});
+
 process.on("unhandledRejection", (reason) => {
-  console.error("Unhandled rejection:", reason);
+  console.error("Unhandled Rejection:", reason);
 });

@@ -13,7 +13,7 @@ const stats = [
 
 function AnimatedNumber({ value, isInView }: { value: number; isInView: boolean }) {
   const [display, setDisplay] = useState(0);
-  const frameRef = useRef<number | null>(null);
+  const frameRef = useRef<number>();
 
   useEffect(() => {
     if (!isInView) return;
@@ -32,7 +32,7 @@ function AnimatedNumber({ value, isInView }: { value: number; isInView: boolean 
 
     frameRef.current = requestAnimationFrame(animate);
     return () => {
-      if (frameRef.current !== null) cancelAnimationFrame(frameRef.current);
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
     };
   }, [isInView, value]);
 

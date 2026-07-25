@@ -30,7 +30,6 @@ export function SoundLibrary() {
   const [assets, setAssets] = useState<SoundAsset[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [retryToken, setRetryToken] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const { playingId, loadingId, errorId, togglePlay } = useOggPlayer();
 
@@ -60,7 +59,7 @@ export function SoundLibrary() {
     return () => {
       cancelled = true;
     };
-  }, [activeFilter, retryToken]);
+  }, [activeFilter]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -165,7 +164,7 @@ export function SoundLibrary() {
           <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-700">
             <p className="text-sm">{error}</p>
             <button
-              onClick={() => setRetryToken((value) => value + 1)}
+              onClick={() => setActiveFilter(activeFilter)}
               className="mt-3 text-sm font-medium underline underline-offset-2 hover:no-underline"
             >
               重试

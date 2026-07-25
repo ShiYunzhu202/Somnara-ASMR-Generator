@@ -78,6 +78,7 @@ export function OilCollage() {
                 alt={fragment.alt}
                 aspect="square"
                 parallaxSpeed={0.06}
+                hoverScale={1.04}
                 vignetteIntensity="soft"
                 className="w-full"
               />

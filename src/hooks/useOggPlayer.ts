@@ -122,7 +122,6 @@ export function useOggPlayer() {
           loadingId: null,
           errorId: asset.id,
         });
-        // eslint-disable-next-line no-console
         console.error("Audio playback failed:", err);
       }
     },

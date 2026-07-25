@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { fileURLToPath, pathToFileURL } from "url";
+import { fileURLToPath } from "url";
 import { db } from "./db.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -32,21 +32,11 @@ interface SoundLibraryJson {
   }>;
 }
 
-function readLibrary(): SoundLibraryJson {
-  const jsonPath = path.join(__dirname, "seed-data", "sound-library.json");
-  if (!fs.existsSync(jsonPath)) {
-    throw new Error(`Sound seed file is missing: ${jsonPath}`);
-  }
-
-  const library = JSON.parse(fs.readFileSync(jsonPath, "utf-8")) as SoundLibraryJson;
-  if (!Array.isArray(library.assets) || library.assets.length !== library.assetCount) {
-    throw new Error("Sound seed file is invalid: assetCount does not match assets.length");
-  }
-  return library;
-}
-
 export function seedDatabase(): void {
-  const library = readLibrary();
+  const jsonPath = path.join(__dirname, "..", "src", "data", "sound-library.json");
+  const raw = fs.readFileSync(jsonPath, "utf-8");
+  const library: SoundLibraryJson = JSON.parse(raw);
+
   const insert = db.prepare(`
     INSERT OR REPLACE INTO sounds (
       id, name, category, type, url, durationSec, sampleRate, channels,
@@ -59,15 +49,29 @@ export function seedDatabase(): void {
     )
   `);
 
-  const before = db.prepare("SELECT COUNT(*) as count FROM sounds").get() as { count: number };
+  const existing = db.prepare("SELECT COUNT(*) as count FROM sounds").get() as { count: number };
 
   const insertMany = db.transaction((assets: SoundLibraryJson["assets"]) => {
     for (const asset of assets) {
       insert.run({
-        ...asset,
+        id: asset.id,
+        name: asset.name,
+        category: asset.category,
+        type: asset.type,
+        url: asset.url,
+        durationSec: asset.durationSec,
+        sampleRate: asset.sampleRate,
+        channels: asset.channels,
+        frequencyProfile: asset.frequencyProfile,
         tags: JSON.stringify(asset.tags),
+        stimulation: asset.stimulation,
+        masking: asset.masking,
         recommendedStates: JSON.stringify(asset.recommendedStates),
+        license: asset.license,
+        source: asset.source,
+        sourceUrl: asset.sourceUrl,
         attributionRequired: asset.attributionRequired ? 1 : 0,
+        productionNote: asset.productionNote,
       });
     }
   });
@@ -75,13 +79,10 @@ export function seedDatabase(): void {
   insertMany(library.assets);
 
   const after = db.prepare("SELECT COUNT(*) as count FROM sounds").get() as { count: number };
-  console.log(`Seeded sounds: ${after.count} (was ${before.count})`);
+  console.log(`Seeded sounds: ${after.count} (was ${existing.count})`);
 }
 
-const isMainModule = process.argv[1]
-  ? import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href
-  : false;
-
+const isMainModule = import.meta.url === `file://${process.argv[1]}`;
 if (isMainModule) {
   seedDatabase();
 }

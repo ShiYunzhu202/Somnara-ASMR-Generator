@@ -12,101 +12,57 @@ import type {
 } from "../types.js";
 
 const router = Router();
-const SESSION_IDLE_MS = 2 * 60 * 60 * 1000;
-const DEVICE_ID_PATTERN = /^[a-zA-Z0-9._:-]{1,128}$/;
+
 const STAGE_NAMES: SleepStage[] = ["wake", "rem", "light", "deep"];
-const LED_SCENES = new Set(["off", "breathe", "sunrise", "dusk", "deep", "alert"]);
-const AUDIO_SCENES = new Set(["none", "sleep", "birds", "alarm", "pink"]);
 
 function nowIso(): string {
   return new Date().toISOString();
 }
 
-function isValidDeviceId(value: unknown): value is string {
-  return typeof value === "string" && DEVICE_ID_PATTERN.test(value);
-}
-
-function isFiniteNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
-}
-
-function isNonNegativeInteger(value: unknown): value is number {
-  return typeof value === "number" && Number.isInteger(value) && value >= 0;
-}
-
-function touchDevice(deviceId: string): void {
-  db.prepare(
-    `INSERT INTO devices (deviceId, lastSeenAt)
-     VALUES (?, ?)
-     ON CONFLICT(deviceId) DO UPDATE SET lastSeenAt=excluded.lastSeenAt`
-  ).run(deviceId, nowIso());
+function validateTelemetry(t: Partial<SleepTelemetryPayload>): string | null {
+  if (!t.deviceId) return "deviceId required";
+  if (typeof t.ts !== "number") return "ts (number) required";
+  if (typeof t.respirationRate !== "number") return "respirationRate required";
+  if (typeof t.tidalDepth !== "number") return "tidalDepth required";
+  if (typeof t.ieRatio !== "number") return "ieRatio required";
+  if (typeof t.brvScore !== "number") return "brvScore required";
+  if (typeof t.sleepStage !== "number" || t.sleepStage < 0 || t.sleepStage > 3) {
+    return "sleepStage must be 0-3";
+  }
+  if (typeof t.apneaEvent !== "number") return "apneaEvent required";
+  if (typeof t.coughCount !== "number") return "coughCount required";
+  if (typeof t.arousalCount !== "number") return "arousalCount required";
+  if (typeof t.ahiIndex !== "number") return "ahiIndex required";
+  if (typeof t.csPattern !== "number") return "csPattern required";
+  return null;
 }
 
 function getOrCreateSession(deviceId: string): number {
-  const openSession = db
+  const twoHoursAgo = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
+  const row = db
     .prepare(
-      `SELECT s.id, s.startedAt, MAX(t.createdAt) AS lastTelemetryAt
-       FROM sleep_sessions s
-       LEFT JOIN sleep_telemetry t ON t.sessionId = s.id
-       WHERE s.deviceId = ? AND s.endedAt IS NULL
-       GROUP BY s.id
-       ORDER BY s.startedAt DESC
-       LIMIT 1`
+      `SELECT id FROM sleep_sessions
+       WHERE deviceId = ? AND (endedAt IS NULL OR endedAt > ?)
+       ORDER BY startedAt DESC LIMIT 1`
     )
-    .get(deviceId) as
-    | { id: number; startedAt: string; lastTelemetryAt: string | null }
-    | undefined;
+    .get(deviceId, twoHoursAgo) as { id: number } | undefined;
 
-  if (openSession) {
-    const lastActivity = Date.parse(openSession.lastTelemetryAt ?? openSession.startedAt);
-    if (Number.isFinite(lastActivity) && Date.now() - lastActivity <= SESSION_IDLE_MS) {
-      return openSession.id;
-    }
-
-    db.prepare("UPDATE sleep_sessions SET endedAt = ? WHERE id = ?")
-      .run(openSession.lastTelemetryAt ?? nowIso(), openSession.id);
-  }
+  if (row) return row.id;
 
   const result = db
-    .prepare("INSERT INTO sleep_sessions (deviceId, startedAt) VALUES (?, ?)")
+    .prepare(`INSERT INTO sleep_sessions (deviceId, startedAt) VALUES (?, ?)`)
     .run(deviceId, nowIso());
   return Number(result.lastInsertRowid);
 }
 
-function validateTelemetry(value: unknown): value is SleepTelemetryPayload {
-  if (!value || typeof value !== "object") return false;
-  const t = value as Partial<SleepTelemetryPayload>;
-  return (
-    isValidDeviceId(t.deviceId) &&
-    isFiniteNumber(t.ts) &&
-    isFiniteNumber(t.respirationRate) &&
-    t.respirationRate >= 0 &&
-    isFiniteNumber(t.tidalDepth) &&
-    t.tidalDepth >= 0 &&
-    isFiniteNumber(t.ieRatio) &&
-    t.ieRatio >= 0 &&
-    isFiniteNumber(t.brvScore) &&
-    t.brvScore >= 0 &&
-    t.brvScore <= 100 &&
-    isNonNegativeInteger(t.sleepStage) &&
-    t.sleepStage <= 3 &&
-    isNonNegativeInteger(t.apneaEvent) &&
-    isNonNegativeInteger(t.coughCount) &&
-    isNonNegativeInteger(t.arousalCount) &&
-    isFiniteNumber(t.ahiIndex) &&
-    t.ahiIndex >= 0 &&
-    isNonNegativeInteger(t.csPattern)
-  );
-}
-
+// ------------------------------------------------------------------
+// POST /api/device/register
+// ------------------------------------------------------------------
 router.post("/register", (req, res) => {
   const body = req.body as DeviceRegistration;
-  if (!isValidDeviceId(body?.deviceId)) {
-    return res.status(400).json({ success: false, error: "invalid deviceId" });
+  if (!body?.deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
   }
-
-  const model = typeof body.model === "string" ? body.model.slice(0, 128) : "";
-  const version = typeof body.version === "string" ? body.version.slice(0, 64) : "";
 
   db.prepare(
     `INSERT INTO devices (deviceId, model, version, lastSeenAt)
@@ -115,122 +71,113 @@ router.post("/register", (req, res) => {
        model=excluded.model,
        version=excluded.version,
        lastSeenAt=excluded.lastSeenAt`
-  ).run(body.deviceId, model, version, nowIso());
+  ).run(body.deviceId, body.model ?? "", body.version ?? "", nowIso());
 
   const response: ApiResponse<DeviceRow> = {
     success: true,
     data: db.prepare("SELECT * FROM devices WHERE deviceId = ?").get(body.deviceId) as DeviceRow,
   };
-  res.status(201).json(response);
+  res.json(response);
 });
 
+// ------------------------------------------------------------------
+// POST /api/device/telemetry
+// ------------------------------------------------------------------
 router.post("/telemetry", (req, res) => {
-  if (!validateTelemetry(req.body)) {
-    return res.status(400).json({ success: false, error: "invalid telemetry payload" });
+  const t = req.body as SleepTelemetryPayload;
+  const err = validateTelemetry(t);
+  if (err) {
+    return res.status(400).json({ success: false, error: err });
   }
 
-  const t = req.body;
-  const saveTelemetry = db.transaction(() => {
-    touchDevice(t.deviceId);
-    const sessionId = getOrCreateSession(t.deviceId);
-    const previous = db
-      .prepare(
-        `SELECT ts FROM sleep_telemetry
-         WHERE sessionId = ?
-         ORDER BY id DESC LIMIT 1`
-      )
-      .get(sessionId) as { ts: number } | undefined;
+  const sessionId = getOrCreateSession(t.deviceId);
 
-    const elapsedMinutes = previous && t.ts > previous.ts
-      ? Math.min((t.ts - previous.ts) / 60_000, 5)
-      : 0;
+  db.prepare(
+    `INSERT INTO sleep_telemetry
+      (deviceId, sessionId, ts, respirationRate, tidalDepth, ieRatio, brvScore,
+       sleepStage, apneaEvent, coughCount, arousalCount, ahiIndex, csPattern)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  ).run(
+    t.deviceId,
+    sessionId,
+    t.ts,
+    t.respirationRate,
+    t.tidalDepth,
+    t.ieRatio,
+    t.brvScore,
+    t.sleepStage,
+    t.apneaEvent,
+    t.coughCount,
+    t.arousalCount,
+    t.ahiIndex,
+    t.csPattern
+  );
 
-    db.prepare(
-      `INSERT INTO sleep_telemetry
-        (deviceId, sessionId, ts, respirationRate, tidalDepth, ieRatio, brvScore,
-         sleepStage, apneaEvent, coughCount, arousalCount, ahiIndex, csPattern)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(
-      t.deviceId,
-      sessionId,
-      Math.trunc(t.ts),
-      t.respirationRate,
-      t.tidalDepth,
-      t.ieRatio,
-      t.brvScore,
-      t.sleepStage,
-      t.apneaEvent,
-      t.coughCount,
-      t.arousalCount,
-      t.ahiIndex,
-      t.csPattern
-    );
+  const stageCol = `${STAGE_NAMES[t.sleepStage] ?? "wake"}Minutes`;
+  db.prepare(
+    `UPDATE sleep_sessions SET
+       ahiIndex = MAX(ahiIndex, ?),
+       totalApneaEvents = totalApneaEvents + ?,
+       totalArousals = totalArousals + ?,
+       totalCoughs = totalCoughs + ?,
+       ${stageCol} = ${stageCol} + 1
+     WHERE id = ?`
+  ).run(t.ahiIndex, t.apneaEvent, t.arousalCount, t.coughCount, sessionId);
 
-    const stageCol = `${STAGE_NAMES[t.sleepStage]}Minutes`;
-    db.prepare(
-      `UPDATE sleep_sessions SET
-         ahiIndex = MAX(ahiIndex, ?),
-         totalApneaEvents = totalApneaEvents + ?,
-         totalArousals = totalArousals + ?,
-         totalCoughs = totalCoughs + ?,
-         ${stageCol} = ${stageCol} + ?
-       WHERE id = ?`
-    ).run(
-      t.ahiIndex,
-      t.apneaEvent,
-      t.arousalCount,
-      t.coughCount,
-      elapsedMinutes,
-      sessionId
-    );
+  db.prepare("UPDATE devices SET lastSeenAt = ? WHERE deviceId = ?").run(nowIso(), t.deviceId);
 
-    return sessionId;
-  });
-
-  const sessionId = saveTelemetry();
-  res.status(201).json({ success: true, data: { sessionId } });
+  res.json({ success: true, data: { sessionId } });
 });
 
+// ------------------------------------------------------------------
+// POST /api/device/event
+// ------------------------------------------------------------------
 router.post("/event", (req, res) => {
-  const event = req.body as SleepEventPayload;
-  if (
-    !isValidDeviceId(event?.deviceId) ||
-    typeof event.type !== "string" ||
-    event.type.length === 0 ||
-    event.type.length > 64 ||
-    !isFiniteNumber(event.ts)
-  ) {
-    return res.status(400).json({ success: false, error: "invalid event payload" });
+  const e = req.body as SleepEventPayload;
+  if (!e?.deviceId || !e.type) {
+    return res.status(400).json({ success: false, error: "deviceId and type required" });
   }
 
-  touchDevice(event.deviceId);
-  const sessionId = getOrCreateSession(event.deviceId);
+  const sessionId = getOrCreateSession(e.deviceId);
   db.prepare(
     `INSERT INTO sleep_events (deviceId, sessionId, type, detail, ts)
      VALUES (?, ?, ?, ?, ?)`
-  ).run(
-    event.deviceId,
-    sessionId,
-    event.type,
-    JSON.stringify(event.detail ?? {}),
-    Math.trunc(event.ts)
-  );
+  ).run(e.deviceId, sessionId, e.type, JSON.stringify(e.detail ?? {}), e.ts ?? Date.now());
 
-  res.status(201).json({ success: true, data: { sessionId } });
+  res.json({ success: true });
 });
 
-router.get("/command", (req, res) => {
-  const deviceId = req.query.deviceId;
-  if (!isValidDeviceId(deviceId)) {
-    return res.status(400).json({ success: false, error: "invalid deviceId" });
+// ------------------------------------------------------------------
+// POST /api/device/session/end
+// ------------------------------------------------------------------
+router.post("/session/end", (req, res) => {
+  const { deviceId } = req.body as { deviceId?: string };
+  if (!deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
   }
 
-  touchDevice(deviceId);
+  db.prepare(
+    `UPDATE sleep_sessions SET endedAt = ?
+     WHERE deviceId = ? AND endedAt IS NULL`
+  ).run(nowIso(), deviceId);
+
+  res.json({ success: true });
+});
+
+// ------------------------------------------------------------------
+// GET /api/device/command?deviceId=xxx
+// ------------------------------------------------------------------
+router.get("/command", (req, res) => {
+  const deviceId = req.query.deviceId as string;
+  if (!deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
+  }
+
   const cmd = db
     .prepare(
       `SELECT * FROM device_commands
        WHERE deviceId = ? AND fetchedAt IS NULL
-       ORDER BY id ASC LIMIT 1`
+       ORDER BY createdAt ASC LIMIT 1`
     )
     .get(deviceId) as
     | {
@@ -247,82 +194,74 @@ router.get("/command", (req, res) => {
     db.prepare("UPDATE device_commands SET fetchedAt = ? WHERE id = ?").run(nowIso(), cmd.id);
   }
 
-  const command: DeviceCommand | null = cmd
-    ? {
-        ledScene: (cmd.ledScene as DeviceCommand["ledScene"]) ?? "off",
-        audioScene: (cmd.audioScene as DeviceCommand["audioScene"]) ?? "none",
-        volume: cmd.volume ?? 0.3,
-        breathTarget: cmd.breathTarget ?? 6,
-        alarmEnabled: Boolean(cmd.alarmEnabled ?? 0),
-      }
-    : null;
-
-  res.json({
+  const response: ApiResponse<DeviceCommand> = {
     success: true,
     data: {
-      pending: command !== null,
-      command,
+      ledScene: (cmd?.ledScene as DeviceCommand["ledScene"]) ?? "off",
+      audioScene: (cmd?.audioScene as DeviceCommand["audioScene"]) ?? "none",
+      volume: cmd?.volume ?? 0.3,
+      breathTarget: cmd?.breathTarget ?? 6.0,
+      alarmEnabled: Boolean(cmd?.alarmEnabled ?? 0),
     },
-  });
+  };
+  res.json(response);
 });
 
+// ------------------------------------------------------------------
+// POST /api/device/command
+// ------------------------------------------------------------------
 router.post("/command", (req, res) => {
-  const body = req.body as { deviceId?: unknown } & DeviceCommand;
-  if (!isValidDeviceId(body.deviceId)) {
-    return res.status(400).json({ success: false, error: "invalid deviceId" });
+  const { deviceId, ...cmd } = req.body as { deviceId: string } & DeviceCommand;
+  if (!deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
   }
 
-  const hasCommand = [
-    body.ledScene,
-    body.audioScene,
-    body.volume,
-    body.breathTarget,
-    body.alarmEnabled,
-  ].some((value) => value !== undefined);
+  const validLedScenes: Array<DeviceCommand["ledScene"]> = [
+    "off",
+    "breathe",
+    "sunrise",
+    "dusk",
+    "deep",
+    "alert",
+  ];
+  const validAudioScenes: Array<DeviceCommand["audioScene"]> = [
+    "none",
+    "sleep",
+    "birds",
+    "alarm",
+    "pink",
+  ];
 
-  if (!hasCommand) {
-    return res.status(400).json({ success: false, error: "empty command" });
-  }
-  if (body.ledScene !== undefined && !LED_SCENES.has(body.ledScene)) {
+  if (cmd.ledScene && !validLedScenes.includes(cmd.ledScene)) {
     return res.status(400).json({ success: false, error: "invalid ledScene" });
   }
-  if (body.audioScene !== undefined && !AUDIO_SCENES.has(body.audioScene)) {
+  if (cmd.audioScene && !validAudioScenes.includes(cmd.audioScene)) {
     return res.status(400).json({ success: false, error: "invalid audioScene" });
   }
-  if (body.volume !== undefined && (!isFiniteNumber(body.volume) || body.volume < 0 || body.volume > 1)) {
-    return res.status(400).json({ success: false, error: "volume must be between 0 and 1" });
-  }
-  if (
-    body.breathTarget !== undefined &&
-    (!isFiniteNumber(body.breathTarget) || body.breathTarget < 3 || body.breathTarget > 20)
-  ) {
-    return res.status(400).json({ success: false, error: "invalid breathTarget" });
-  }
-  if (body.alarmEnabled !== undefined && typeof body.alarmEnabled !== "boolean") {
-    return res.status(400).json({ success: false, error: "invalid alarmEnabled" });
-  }
 
-  touchDevice(body.deviceId);
-  const result = db.prepare(
+  db.prepare(
     `INSERT INTO device_commands
       (deviceId, ledScene, audioScene, volume, breathTarget, alarmEnabled)
      VALUES (?, ?, ?, ?, ?, ?)`
   ).run(
-    body.deviceId,
-    body.ledScene ?? null,
-    body.audioScene ?? null,
-    body.volume ?? null,
-    body.breathTarget ?? null,
-    body.alarmEnabled === undefined ? null : body.alarmEnabled ? 1 : 0
+    deviceId,
+    cmd.ledScene ?? null,
+    cmd.audioScene ?? null,
+    cmd.volume ?? null,
+    cmd.breathTarget ?? null,
+    cmd.alarmEnabled ? 1 : 0
   );
 
-  res.status(201).json({ success: true, data: { id: Number(result.lastInsertRowid) } });
+  res.json({ success: true });
 });
 
+// ------------------------------------------------------------------
+// GET /api/device/sessions?deviceId=xxx
+// ------------------------------------------------------------------
 router.get("/sessions", (req, res) => {
-  const deviceId = req.query.deviceId;
-  if (!isValidDeviceId(deviceId)) {
-    return res.status(400).json({ success: false, error: "invalid deviceId" });
+  const deviceId = req.query.deviceId as string;
+  if (!deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
   }
 
   const rows = db
@@ -346,41 +285,89 @@ router.get("/sessions", (req, res) => {
       deepMinutes: number;
     }>;
 
-  const sessions: DeviceSession[] = rows.map((row) => ({
-    id: row.id,
-    deviceId: row.deviceId,
-    startedAt: row.startedAt,
-    endedAt: row.endedAt,
-    ahiIndex: row.ahiIndex,
-    totalApneaEvents: row.totalApneaEvents,
-    totalArousals: row.totalArousals,
-    totalCoughs: row.totalCoughs,
+  const sessions: DeviceSession[] = rows.map((r) => ({
+    id: r.id,
+    deviceId: r.deviceId,
+    startedAt: r.startedAt,
+    endedAt: r.endedAt,
+    ahiIndex: r.ahiIndex,
+    totalApneaEvents: r.totalApneaEvents,
+    totalArousals: r.totalArousals,
+    totalCoughs: r.totalCoughs,
     stageMinutes: {
-      wake: row.wakeMinutes,
-      rem: row.remMinutes,
-      light: row.lightMinutes,
-      deep: row.deepMinutes,
+      wake: r.wakeMinutes,
+      rem: r.remMinutes,
+      light: r.lightMinutes,
+      deep: r.deepMinutes,
     },
   }));
 
   res.json({ success: true, data: sessions });
 });
 
+// ------------------------------------------------------------------
+// GET /api/device/telemetry/latest?deviceId=xxx
+// ------------------------------------------------------------------
 router.get("/telemetry/latest", (req, res) => {
-  const deviceId = req.query.deviceId;
-  if (!isValidDeviceId(deviceId)) {
-    return res.status(400).json({ success: false, error: "invalid deviceId" });
+  const deviceId = req.query.deviceId as string;
+  if (!deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
   }
 
   const row = db
     .prepare(
       `SELECT * FROM sleep_telemetry
        WHERE deviceId = ?
-       ORDER BY ts DESC, id DESC LIMIT 1`
+       ORDER BY ts DESC LIMIT 1`
     )
-    .get(deviceId) ?? null;
+    .get(deviceId);
 
   res.json({ success: true, data: row });
+});
+
+// ------------------------------------------------------------------
+// GET /api/device/telemetry?deviceId=xxx&start=ts&end=ts&limit=xxx
+// ------------------------------------------------------------------
+router.get("/telemetry", (req, res) => {
+  const deviceId = req.query.deviceId as string;
+  if (!deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
+  }
+
+  const start = Number(req.query.start) || 0;
+  const end = Number(req.query.end) || Date.now();
+  const limit = Math.min(Number(req.query.limit) || 1000, 5000);
+
+  const rows = db
+    .prepare(
+      `SELECT * FROM sleep_telemetry
+       WHERE deviceId = ? AND ts >= ? AND ts <= ?
+       ORDER BY ts ASC LIMIT ?`
+    )
+    .all(deviceId, start, end, limit);
+
+  res.json({ success: true, data: rows });
+});
+
+// ------------------------------------------------------------------
+// GET /api/device/events?deviceId=xxx&limit=xxx
+// ------------------------------------------------------------------
+router.get("/events", (req, res) => {
+  const deviceId = req.query.deviceId as string;
+  if (!deviceId) {
+    return res.status(400).json({ success: false, error: "deviceId required" });
+  }
+
+  const limit = Math.min(Number(req.query.limit) || 50, 200);
+  const rows = db
+    .prepare(
+      `SELECT * FROM sleep_events
+       WHERE deviceId = ?
+       ORDER BY ts DESC LIMIT ?`
+    )
+    .all(deviceId, limit);
+
+  res.json({ success: true, data: rows });
 });
 
 export default router;
